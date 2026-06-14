@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Campaign Header</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@0.460.0"></script>
+    <link rel="stylesheet" href="styles.css">
+  <script data-divzone-img-fallback>
+    (function () {
+      function fallbackSize(img) {
+        var w = parseInt(img.getAttribute('width'), 10) || 0;
+        var h = parseInt(img.getAttribute('height'), 10) || 0;
+        var src = img.getAttribute('src') || '';
+        if (!w) { var mw = src.match(/[?&]w=(\d+)/); if (mw) { w = parseInt(mw[1], 10); } }
+        if (!w) { var mp = src.match(/\/(\d{2,4})\/(\d{2,4})(?:[?\/]|$)/); if (mp) { w = parseInt(mp[1], 10); h = parseInt(mp[2], 10); } }
+        w = w || 800; h = h || Math.round(w * 0.66);
+        return w + '/' + h;
+      }
+      document.addEventListener('error', function (e) {
+        var img = e.target;
+        if (!img || img.tagName !== 'IMG' || img.dataset.imgFallbackApplied) { return; }
+        img.dataset.imgFallbackApplied = '1';
+        var seed = (img.getAttribute('alt') || 'image').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'image';
+        img.src = 'https://picsum.photos/seed/' + encodeURIComponent(seed) + '/' + fallbackSize(img);
+      }, true);
+    })();
+  </script>
+</head>
+<body class="bg-[#F5F3FF] min-h-[200vh]">
+
+    <!-- Header Component -->
+    <header id="main-header" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 py-6">
+        <div class="max-w-7xl mx-auto px-6">
+            <nav class="bg-white/80 backdrop-blur-md border border-white/20 rounded-2xl shadow-sm px-6 py-4 flex items-center justify-between">
+                
+                <!-- Logo -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <div class="w-10 h-10 bg-gradient-to-br from-[#7C3AED] to-[#A78BFA] rounded-xl flex items-center justify-center shadow-lg shadow-violet-200">
+                        <i data-lucide="zap" class="text-white w-6 h-6"></i>
+                    </div>
+                    <span class="text-xl font-bold tracking-tight text-gray-900">Nova<span class="text-[#7C3AED]">Mark</span></span>
+                </div>
+
+                <!-- Desktop Navigation (Data Driven) -->
+                <ul id="desktop-nav" class="hidden md:flex items-center gap-8">
+                    <!-- Items injected by JS -->
+                </ul>
+
+                <!-- CTA & Mobile Toggle -->
+                <div class="flex items-center gap-4">
+                    <a href="#" class="hidden sm:inline-flex items-center px-6 py-2.5 bg-[#7C3AED] text-white rounded-xl font-semibold text-sm hover:bg-[#6D28D9] hover:-translate-y-0.5 active:scale-95 transition-all shadow-md shadow-violet-200">
+                        Empezar ahora
+                    </a>
+                    
+                    <button id="menu-toggle" class="md:hidden p-2 text-gray-600 hover:bg-gray-100 rounded-lg transition-colors" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+                        <i data-lucide="menu" class="menu-icon"></i>
+                        <i data-lucide="x" class="close-icon hidden"></i>
+                    </button>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full px-6 mt-2">
+            <div class="bg-white rounded-2xl shadow-xl border border-gray-100 p-4 space-y-2">
+                <div id="mobile-nav-links" class="flex flex-col gap-1">
+                    <!-- Items injected by JS -->
+                </div>
+                <hr class="my-4 border-gray-100">
+                <a href="#" class="flex items-center justify-center w-full py-3 bg-[#7C3AED] text-white rounded-xl font-bold">
+                    Empezar ahora
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Placeholder Content for Scroll Demo -->
+    <main class="pt-40 px-6 max-w-7xl mx-auto">
+        <div class="h-96 bg-white rounded-3xl shadow-sm border border-violet-100 flex items-center justify-center">
+            <p class="text-gray-400 font-medium">Contenido de la Landing Page (Scroll para ver efecto sticky)</p>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

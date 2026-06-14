@@ -1,0 +1,58 @@
+/* Custom Nav Underline Animation */
+.nav-link {
+    position: relative;
+    padding: 0.5rem 0;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #7C3AED;
+    transition: width 0.3s ease;
+    border-radius: 2px;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* Sticky Header States */
+#main-header.scrolled {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+#main-header.scrolled nav {
+    box-shadow: 0 10px 15px -3px rgba(124, 58, 237, 0.1);
+    border-color: rgba(124, 58, 237, 0.1);
+}
+
+/* Mobile Menu Transition */
+#mobile-menu {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-origin: top;
+}
+
+#mobile-menu.active {
+    display: block;
+    animation: slideDown 0.3s ease forwards;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+/* Mobile overflow control - prevents scroll jump on desktop */
+.no-scroll {
+  overflow: hidden;
+}
